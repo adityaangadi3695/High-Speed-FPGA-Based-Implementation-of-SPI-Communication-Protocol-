@@ -1,0 +1,69 @@
+# ----------------------------------------------------------------------------
+# ALS Spartan-6 XC6SLX4 (TQG144) Constraints
+# VERIFIED against board pinout images (IN1-IN32, OPLED1-OPLED32)
+# ----------------------------------------------------------------------------
+
+# --- System Clock ---
+# Verified from datasheet header: "CLOCK Signal: p51"
+NET "i_clk" LOC = "P51" | IOSTANDARD = LVTTL;
+
+# --- Control Signals ---
+# IN1 -> Reset (P22 verified)
+NET "i_rst"   LOC = "P22" | IOSTANDARD = LVTTL;
+# IN2 -> Start (P24 verified)
+NET "i_start" LOC = "P24" | IOSTANDARD = LVTTL;
+# IN3 -> CPOL (P27 verified)
+NET "i_cpol"  LOC = "P27" | IOSTANDARD = LVTTL;
+# IN4 -> CPHA (P30 verified)
+NET "i_cpha"  LOC = "P30" | IOSTANDARD = LVTTL;
+
+# --- MASTER TX DATA (Switches IN9 - IN16) ---
+NET "i_master_tx[0]" LOC = "P44" | IOSTANDARD = LVTTL; # IN9
+NET "i_master_tx[1]" LOC = "P46" | IOSTANDARD = LVTTL; # IN10
+NET "i_master_tx[2]" LOC = "P48" | IOSTANDARD = LVTTL; # IN11
+NET "i_master_tx[3]" LOC = "P57" | IOSTANDARD = LVTTL; # IN12
+NET "i_master_tx[4]" LOC = "P59" | IOSTANDARD = LVTTL; # IN13
+NET "i_master_tx[5]" LOC = "P61" | IOSTANDARD = LVTTL; # IN14
+NET "i_master_tx[6]" LOC = "P64" | IOSTANDARD = LVTTL; # IN15
+NET "i_master_tx[7]" LOC = "P67" | IOSTANDARD = LVTTL; # IN16
+
+# --- SLAVE TX DATA (Switches IN17 - IN24) ---
+NET "i_slave_tx[0]" LOC = "P75" | IOSTANDARD = LVTTL; # IN17
+NET "i_slave_tx[1]" LOC = "P79" | IOSTANDARD = LVTTL; # IN18
+NET "i_slave_tx[2]" LOC = "P81" | IOSTANDARD = LVTTL; # IN19
+NET "i_slave_tx[3]" LOC = "P83" | IOSTANDARD = LVTTL; # IN20
+NET "i_slave_tx[4]" LOC = "P85" | IOSTANDARD = LVTTL; # IN21
+NET "i_slave_tx[5]" LOC = "P88" | IOSTANDARD = LVTTL; # IN22
+NET "i_slave_tx[6]" LOC = "P93" | IOSTANDARD = LVTTL; # IN23
+NET "i_slave_tx[7]" LOC = "P95" | IOSTANDARD = LVTTL; # IN24
+
+# --- MASTER RX DISPLAY (LEDs OPLED1 - OPLED8) ---
+NET "o_master_rx[0]" LOC = "P21" | IOSTANDARD = LVTTL; # OPLED1
+NET "o_master_rx[1]" LOC = "P23" | IOSTANDARD = LVTTL; # OPLED2
+NET "o_master_rx[2]" LOC = "P26" | IOSTANDARD = LVTTL; # OPLED3
+NET "o_master_rx[3]" LOC = "P29" | IOSTANDARD = LVTTL; # OPLED4
+NET "o_master_rx[4]" LOC = "P32" | IOSTANDARD = LVTTL; # OPLED5
+NET "o_master_rx[5]" LOC = "P34" | IOSTANDARD = LVTTL; # OPLED6
+NET "o_master_rx[6]" LOC = "P39" | IOSTANDARD = LVTTL; # OPLED7
+NET "o_master_rx[7]" LOC = "P38" | IOSTANDARD = LVTTL; # OPLED8
+
+# --- SLAVE RX DISPLAY (LEDs OPLED17 - OPLED24) ---
+NET "o_slave_rx[0]" LOC = "P74" | IOSTANDARD = LVTTL; # OPLED17
+NET "o_slave_rx[1]" LOC = "P78" | IOSTANDARD = LVTTL; # OPLED18
+NET "o_slave_rx[2]" LOC = "P80" | IOSTANDARD = LVTTL; # OPLED19
+NET "o_slave_rx[3]" LOC = "P82" | IOSTANDARD = LVTTL; # OPLED20
+NET "o_slave_rx[4]" LOC = "P84" | IOSTANDARD = LVTTL; # OPLED21
+NET "o_slave_rx[5]" LOC = "P87" | IOSTANDARD = LVTTL; # OPLED22
+NET "o_slave_rx[6]" LOC = "P92" | IOSTANDARD = LVTTL; # OPLED23
+NET "o_slave_rx[7]" LOC = "P94" | IOSTANDARD = LVTTL; # OPLED24
+
+# --- STATUS INDICATORS (OPLED9, 10, 11) ---
+NET "o_master_done" LOC = "P43" | IOSTANDARD = LVTTL; # OPLED9
+NET "o_slave_valid" LOC = "P45" | IOSTANDARD = LVTTL; # OPLED10
+NET "o_slave_err"   LOC = "P47" | IOSTANDARD = LVTTL; # OPLED11
+
+# --- PHYSICAL SPI BUS DEBUG (OPLED12, 13, 14, 15) ---
+NET "o_sclk"  LOC = "P50" | IOSTANDARD = LVTTL; # OPLED12
+NET "o_cs_n"  LOC = "P58" | IOSTANDARD = LVTTL; # OPLED13
+NET "o_mosi"  LOC = "P62" | IOSTANDARD = LVTTL; # OPLED14
+NET "io_miso" LOC = "P66" | IOSTANDARD = LVTTL; # OPLED15
